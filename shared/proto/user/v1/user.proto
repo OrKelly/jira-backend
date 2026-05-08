@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package user.v1;
+
+import "google/protobuf/timestamp.proto";
+import "validate/validate.proto";
+
+option go_package = "github.com/OrKelly/jira-backend/shared/pkg/proto/user/v1;user_v1";
+
+
+// UserService сервис для работы с пользователями
+service UserService {
+  rpc GetUserByID(GetUserByIDRequest) returns (GetUserByIDResponse);
+}
+
+// GetUserByIDResponse запрос на получение информации о пользователе
+message GetUserByIDRequest {
+  string user_id = 1 [(validate.rules).string = {
+    uuid: true,
+  }];
+}
+
+// NotificationMethod канал уведомления
+message NotificationMethod {
+  string provider = 1;
+  string source = 2;
+}
+
+// UserInfo информация о пользователе системы
+message UserInfo {
+  string user_uuid = 1;
+  string email = 2;
+  string first_name = 3;
+  string last_name = 4;
+  string patronymic = 5;
+  google.protobuf.Timestamp created_at = 6;
+  repeated NotificationMethod notification_methods = 7;
+
+}
+
+// GetUserByIDResponse респонс с информацией о пользователе
+message GetUserByIDResponse {
+  UserInfo user = 1;
+}

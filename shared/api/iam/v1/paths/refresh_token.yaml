@@ -1,0 +1,66 @@
+post:
+  summary: Обновление токена доступа
+  operationId: TokenRefresh
+  tags:
+    - auth
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/refresh_request.yaml
+  responses:
+    '200':
+      description: Токен успешно обновлен
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/refresh_response.yaml
+    '400':
+      description: Ошибка при аутентификации
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/bad_request_error.yaml
+    '401':
+      description: Указан неверный токен или его срок действия истек
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/unauthorized_error.yaml
+    '404':
+      description: Пользователь не найден
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/not_found_error.yaml
+    '429':
+      description: Слишком много запросов
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/rate_limit_error.yaml
+    '500':
+      description: Внутренняя ошибка сервиса
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/internal_server_error.yaml
+    '502':
+      description: Ошибка при соединении с сервером
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/bad_gateway_error.yaml
+    '503':
+      description: Сервис временно недоступен
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/service_unavailable_error.yaml
+    default:
+      description: Unexpected error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/generic_error.yaml

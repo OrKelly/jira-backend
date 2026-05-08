@@ -1,0 +1,13 @@
+type: object
+required:
+  - code
+  - message
+properties:
+  code:
+    type: integer
+    description: HTTP-код ошибки
+    example: 404
+  message:
+    type: string
+    description: Описание ошибки
+    example: "Order with UUID '4a123d9a-8ce7-4272-b3ad-e589f830a622' not found"

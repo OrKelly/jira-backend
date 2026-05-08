@@ -1,0 +1,28 @@
+dir: "{{.InterfaceDir}}/mocks"
+filename: "mock_{{.InterfaceNameSnake}}.go"
+outpkg: "mocks"
+mockname: "{{.InterfaceName}}"
+resolve-type-alias: False
+issue-845-fix: True
+
+packages:
+  github.com/OrKelly/jira-backend/iam/internal/service:
+    config:
+      include-regex: ".*Service"
+
+
+  github.com/OrKelly/jira-backend/iam/internal/repository:
+    config:
+      include-regex: ".*Repository"
+
+  github.com/OrKelly/jira-backend/iam/internal/metrics:
+    config:
+      include-regex: ".*Metrics"
+
+  github.com/OrKelly/jira-backend/iam/internal/password:
+    config:
+      include-regex: ".*Hasher"
+
+  github.com/OrKelly/jira-backend/iam/internal/token:
+    config:
+      include-regex: ".*Manager"

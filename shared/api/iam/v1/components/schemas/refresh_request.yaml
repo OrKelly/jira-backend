@@ -1,0 +1,8 @@
+type: object
+required:
+  - refresh_token
+properties:
+  refresh_token:
+    type: string
+    description: JWT refresh token
+    example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."

@@ -1,0 +1,9 @@
+type: object
+required:
+  - user_uuid
+properties:
+  user_uuid:
+    type: string
+    format: uuid
+    description: Идентификатор пользователя
+    example: "4b924deb-eceb-4a6a-b1d2-a7e5baaba7df"

@@ -1,0 +1,23 @@
+type: object
+required:
+  - access_token
+  - refresh_token
+  - access_expires_in
+  - refresh_expires_in
+properties:
+  access_token:
+    type: string
+    description: JWT access token
+    example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  refresh_token:
+    type: string
+    description: JWT refresh token
+    example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  access_token_expires_in:
+    type: integer
+    description: Время жизни access token в секундах
+    example: 900
+  refresh_token_expires_in:
+    type: integer
+    description: Время жизни refresh token в секундах
+    example: 2592000

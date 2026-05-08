@@ -1,0 +1,17 @@
+type: object
+required:
+  - provider
+  - source
+properties:
+  provider:
+    type: string
+    enum:
+      - telegram
+      - email
+      - sms
+    description: Тип уведомления
+    example: "telegram"
+  source:
+    type: string
+    description: Идентификатор для уведомлений
+    example: "123456789"

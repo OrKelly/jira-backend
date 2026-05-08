@@ -1,0 +1,50 @@
+services:
+  iam-service:
+    image: iam-service:1.0.0
+    container_name: iam_service
+    build:
+      context: ../../..
+      dockerfile: ./deploy/docker/iam/Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "50051:50051"
+      - "8090:8090"
+    depends_on:
+      iam-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "grpc_health_probe", "-addr=:50053" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - microservices-net
+
+  iam-postgres:
+    image: postgres:17.0-alpine
+    container_name: iam_postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DATABASE}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - iam_postgres_volume:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DATABASE}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - microservices-net
+
+volumes:
+  iam_postgres_volume:
+    name: iam_postgres_volume
+
+networks:
+  microservices-net:
+    external: true

@@ -1,0 +1,93 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  resource:
+    attributes:
+      - key: deployment.environment
+        value: dev
+        action: insert
+  batch:
+    send_batch_size: 1000
+    timeout: 5s
+    send_batch_max_size: 1000
+
+  probabilistic_sampler:
+    sampling_percentage: 100
+
+  filter:
+    metrics:
+      include:
+        match_type: regexp
+        metric_names:
+          - "users_.*"
+          - "active_users_.*"
+          - "register_.*"
+          - "login_.*"
+          - "http_server_.*"
+          - "grpc_server_.*"
+          - "grpc_client_.*"
+          - "process_.*"
+          - "runtime_.*"
+          - "go_.*"
+          - "system_.*"
+
+exporters:
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+
+  elasticsearch:
+    endpoints: ["http://elasticsearch:9200"]
+
+    tls:
+      insecure: true
+
+    logs_index: "easy-logs"
+
+    mapping:
+      mode: ecs
+
+  debug:
+    verbosity: detailed
+
+  prometheus:
+    endpoint: "0.0.0.0:8889"
+    const_labels:
+      environment: "dev"
+    send_timestamps: true
+    enable_open_metrics: true
+    add_metric_suffixes: false
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  telemetry:
+    metrics:
+      address: 0.0.0.0:8888
+
+  extensions: [health_check]
+
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [resource, probabilistic_sampler, batch]
+      exporters: [otlp/jaeger, debug]
+
+    logs:
+      receivers: [otlp]
+      processors: [resource, batch]
+      exporters: [elasticsearch, debug]
+
+    metrics:
+      receivers: [otlp]
+      processors: [resource, filter, batch]
+      exporters: [prometheus, debug]

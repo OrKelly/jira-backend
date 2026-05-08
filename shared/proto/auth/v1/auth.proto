@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package auth.v1;
+
+import "envoy/service/auth/v3/external_auth.proto";
+
+option go_package = "github.com/OrKelly/jira-backend/shared/pkg/proto/auth/v1;auth_v1";
+
+// AuthService сервис для работы с аутентификацией пользователя
+service AuthService {
+  rpc VerifyToken(VerifyTokenRequest) returns(VerifyTokenResponse);
+  rpc Check(envoy.service.auth.v3.CheckRequest) returns (envoy.service.auth.v3.CheckResponse);
+}
+
+// VerifyTokenRequest запрос на проверку токена
+message VerifyTokenRequest {
+  string access_token = 1;
+}
+
+// VerifyTokenResponse респонс проверки токена
+message VerifyTokenResponse {
+  string user_id = 1;
+}

@@ -1,0 +1,6 @@
+type: object
+required:
+  - tokens
+properties:
+  tokens:
+    $ref: ../schemas/tokens.yaml
