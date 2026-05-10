@@ -1,0 +1,6 @@
+name: archived
+in: query
+schema:
+  type: boolean
+  default: false
+description: "Архивные/активные проекты"

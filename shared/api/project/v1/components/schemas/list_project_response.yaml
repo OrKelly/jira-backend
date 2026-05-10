@@ -1,0 +1,24 @@
+type: object
+required:
+  - projects
+  - total
+  - page
+  - page_size
+properties:
+  projects:
+    type: array
+    description: Список проектов
+    items:
+      $ref: ./project.yaml
+  total:
+    type: integer
+    description: Общее количество проектов
+    example: 42
+  page:
+    type: integer
+    description: Текущая страница
+    example: 1
+  page_size:
+    type: integer
+    description: Количество элементов на странице
+    example: 20

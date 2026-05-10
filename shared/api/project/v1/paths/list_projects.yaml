@@ -1,0 +1,115 @@
+get:
+  summary: Получить список проектов
+  operationId: ListProjects
+  tags:
+    - project
+  parameters:
+    - $ref: ../components/params/pagination/page_param.yaml
+    - $ref: ../components/params/pagination/page_size_param.yaml
+    - $ref: ../components/params/filters/archived_projects.yaml
+    - $ref: ../components/params/filters/search_projects.yaml
+  responses:
+    '200':
+      description: Успешный ответ
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/list_project_response.yaml
+    '401':
+      description: Пользователь неаутентифицирован
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/unauthorized_error.yaml
+    '429':
+      description: Слишком много запросов
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/rate_limit_error.yaml
+    '500':
+      description: Внутренняя ошибка сервиса
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/internal_server_error.yaml
+    '502':
+      description: Ошибка при соединении с сервером
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/bad_gateway_error.yaml
+    '503':
+      description: Сервис временно недоступен
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/service_unavailable_error.yaml
+    default:
+      description: Unexpected error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/generic_error.yaml
+
+
+post:
+  summary: Регистрация нового проекта
+  operationId: CreateProject
+  tags:
+    - project
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/create_project_request.yaml
+  responses:
+    '201':
+      description: Проект успешно создан
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/create_project_response.yaml
+    '400':
+      description: Ошибка при создании проекта
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/bad_request_error.yaml
+    '401':
+      description: Пользователь неаутентифицирован
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/unauthorized_error.yaml
+    '429':
+      description: Слишком много запросов
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/rate_limit_error.yaml
+    '500':
+      description: Внутренняя ошибка сервиса
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/internal_server_error.yaml
+    '502':
+      description: Ошибка при соединении с сервером
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/bad_gateway_error.yaml
+    '503':
+      description: Сервис временно недоступен
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/service_unavailable_error.yaml
+    default:
+      description: Unexpected error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/generic_error.yaml

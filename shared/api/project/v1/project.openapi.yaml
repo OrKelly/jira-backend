@@ -1,0 +1,25 @@
+openapi: 3.0.3
+info:
+  title: Project API
+  version: 1.0.0
+  description: API для работы с проектами
+x-ogen:
+  target: ./shared/pkg/openapi/project/v1
+  package: project_v1
+  clean: true
+tags:
+  - name: project
+    description: Операции по работе над проектами
+
+paths:
+  /api/v1/projects/:
+    $ref: ./paths/list_projects.yaml
+
+  /api/v1/projects/{project_id}/:
+    $ref: ./paths/project_detail.yaml
+
+  /api/v1/projects/{project_id}/archive/:
+    $ref: ./paths/archive_project.yaml
+
+  /api/v1/projects/{project_id}/unarchive/:
+    $ref: ./paths/unarchive_project.yaml

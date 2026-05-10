@@ -1,0 +1,9 @@
+type: object
+required:
+  - project_id
+properties:
+  project_id:
+    type: string
+    format: uuid
+    description: ID созданного проекта
+    example: "353e0e75-6e1e-46eb-bcd4-58f7f15d6da3"

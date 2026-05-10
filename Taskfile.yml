@@ -280,14 +280,30 @@ tasks:
       - echo "[task] 🛑 Останавливаем IAM с зависимостями"
       - docker compose down
 
+  up-project:
+    desc: Поднять Project сервис и все его зависимости
+    dir: deploy/compose/project
+    cmds:
+      - echo "[task] 📦 Поднимаем Project сервис с зависимостями"
+      - docker compose up -d --build
+
+  down-project:
+    desc: Остановить Project сервис и все его зависимости
+    dir: deploy/compose/project
+    cmds:
+      - echo "[task] 🛑 Останавливаем Project с зависимостями"
+      - docker compose down
+
   up-all:
     desc: Поднять весь проект
     cmds:
       - task up-core
       - task up-iam
+      - task up-project
 
   down-all:
     desc: Выключить весь проект
     cmds:
       - task down-core
       - task down-iam
+      - task down-project

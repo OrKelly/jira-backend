@@ -1,0 +1,29 @@
+type: object
+required:
+  - id
+  - name
+  - category
+  - color
+  - position
+properties:
+  id:
+    type: string
+    format: uuid
+    description: Идентификатор статуса
+    example: "353e0e75-6e1e-46eb-bcd4-58f7f15d6da3"
+  name:
+    type: string
+    description: Наименование статуса
+    example: "К разработке"
+  category:
+    type: string
+    description: Категория статуса
+    example: "Разработка"
+  color:
+    type: string
+    description: HEX цвет статуса (для отображения)
+    example: "#808080"
+  position:
+    type: integer
+    description: Позиция для отображения статуса
+    example: "0"

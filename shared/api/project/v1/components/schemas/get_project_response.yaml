@@ -1,0 +1,27 @@
+type: object
+required:
+  - id
+  - name
+  - description
+  - tags
+  # ToDo добавить задачи и статусы, когда появятся
+properties:
+  id:
+    type: string
+    format: uuid
+    description: Идентификатор проекта
+    example: "353e0e75-6e1e-46eb-bcd4-58f7f15d6da3"
+  name:
+    type: string
+    description: Наименование проекта
+    example: "Backend Jira Proj"
+  description:
+    type: string
+    description: Описание проекта
+    example: "Бэкенд проекта Jira"
+  tags:
+    type: array
+    description: Тэги проекта
+    items:
+      type: string
+    example: "[Backend, Jira]"

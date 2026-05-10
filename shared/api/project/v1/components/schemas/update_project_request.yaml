@@ -1,0 +1,17 @@
+type: object
+properties:
+  name:
+    type: string
+    description: Наименование проекта
+    example: "Backend Jira Proj"
+  description:
+    type: string
+    description: Описание проекта
+    example: "Бэкенд проекта Jira"
+  tags:
+    type: array
+    description: Тэги проекта
+    items:
+      type: string
+    example: "[Backend, Jira]"
+    nullable: true

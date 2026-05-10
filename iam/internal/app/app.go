@@ -164,10 +164,6 @@ func (a *App) initHTTPServer(ctx context.Context) error {
 		w.WriteHeader(http.StatusOK)
 		w.Write([]byte("OK"))
 	})
-	r.Get("/protect", func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusOK)
-		w.Write([]byte("OK"))
-	})
 
 	a.httpServer = &http.Server{
 		Addr:         config.AppConfig().HTTPServer.Address(),

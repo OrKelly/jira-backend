@@ -1,0 +1,75 @@
+post:
+  summary: Перенести проект в архив
+  operationId: ArchiveProject
+  tags:
+    - project
+  parameters:
+    - $ref: ../components/params/project_id.yaml
+  responses:
+    '200':
+      description: Проект успешно перенесен в архив
+      content:
+        application/json:
+          schema:
+            type: object
+            properties: {}
+    '400':
+      description: Ошибка при обновлении проекта
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/bad_request_error.yaml
+    '403':
+      description: Недостаточно прав
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/forbidden_error.yaml
+    '401':
+      description: Пользователь неаутентифицирован
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/unauthorized_error.yaml
+    '404':
+      description: Проект не найден
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/not_found_error.yaml
+    '409':
+      description: Проект уже в архиве
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/conflict_error.yaml
+    '429':
+      description: Слишком много запросов
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/rate_limit_error.yaml
+    '500':
+      description: Внутренняя ошибка сервиса
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/internal_server_error.yaml
+    '502':
+      description: Ошибка при соединении с сервером
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/bad_gateway_error.yaml
+    '503':
+      description: Сервис временно недоступен
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/service_unavailable_error.yaml
+    default:
+      description: Unexpected error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/errors/generic_error.yaml

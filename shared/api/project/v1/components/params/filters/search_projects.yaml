@@ -1,0 +1,6 @@
+name: search
+in: query
+schema:
+  type: string
+  maxLength: 100
+description: "Поиск по названию проектов"
