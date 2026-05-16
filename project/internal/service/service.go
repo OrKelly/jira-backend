@@ -15,3 +15,11 @@ type ProjectService interface {
 	ArchiveProject(ctx context.Context, projectID uuid.UUID) error
 	UnArchiveProject(ctx context.Context, projectID uuid.UUID) error
 }
+
+// StatusService сервис для работы со статусами проекта
+type StatusService interface {
+	CreateStatus(ctx context.Context, status *model.Status) (*model.Status, error)
+	ListStatuses(ctx context.Context, projectID uuid.UUID) ([]*model.Status, error)
+	UpdateStatus(ctx context.Context, statusID uuid.UUID, req *model.UpdateStatusRequest) (*model.Status, error)
+	DeleteStatus(ctx context.Context, statusID uuid.UUID) error
+}

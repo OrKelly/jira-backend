@@ -9,6 +9,14 @@ type CreateProjectRes interface {
 	createProjectRes()
 }
 
+type CreateStatusRes interface {
+	createStatusRes()
+}
+
+type DeleteStatusRes interface {
+	deleteStatusRes()
+}
+
 type GetProjectRes interface {
 	getProjectRes()
 }
@@ -17,10 +25,18 @@ type ListProjectsRes interface {
 	listProjectsRes()
 }
 
+type ListStatusesRes interface {
+	listStatusesRes()
+}
+
 type UnArchiveProjectRes interface {
 	unArchiveProjectRes()
 }
 
 type UpdateProjectRes interface {
 	updateProjectRes()
+}
+
+type UpdateStatusRes interface {
+	updateStatusRes()
 }

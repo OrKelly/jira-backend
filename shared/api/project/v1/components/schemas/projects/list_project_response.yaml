@@ -9,7 +9,7 @@ properties:
     type: array
     description: Список проектов
     items:
-      $ref: ./project.yaml
+      $ref: ../project.yaml
   total:
     type: integer
     description: Общее количество проектов

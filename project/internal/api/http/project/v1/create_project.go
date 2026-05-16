@@ -12,7 +12,7 @@ func (a *api) CreateProject(
 	req *projectV1.CreateProjectRequest,
 ) (projectV1.CreateProjectRes, error) {
 	project := converter.FromRequestCreateToModelProject(req)
-	createdProject, err := a.service.CreateProject(ctx, project)
+	createdProject, err := a.projectService.CreateProject(ctx, project)
 	if err != nil {
 		return nil, err
 	}

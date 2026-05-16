@@ -13,13 +13,19 @@ tags:
 
 paths:
   /api/v1/projects/:
-    $ref: ./paths/list_projects.yaml
+    $ref: ./paths/projects/list_projects.yaml
 
   /api/v1/projects/{project_id}/:
-    $ref: ./paths/project_detail.yaml
+    $ref: ./paths/projects/project_detail.yaml
 
   /api/v1/projects/{project_id}/archive/:
-    $ref: ./paths/archive_project.yaml
+    $ref: ./paths/projects/archive_project.yaml
 
   /api/v1/projects/{project_id}/unarchive/:
-    $ref: ./paths/unarchive_project.yaml
+    $ref: ./paths/projects/unarchive_project.yaml
+
+  /api/v1/projects/{project_id}/statuses/:
+    $ref: ./paths/statuses/list_statuses.yaml
+
+  /api/v1/projects/{project_id}/statuses/{status_id}/:
+    $ref: ./paths/statuses/status_detail.yaml

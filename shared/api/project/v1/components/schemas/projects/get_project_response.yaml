@@ -4,7 +4,8 @@ required:
   - name
   - description
   - tags
-  # ToDo добавить задачи и статусы, когда появятся
+  - statuses
+  # ToDo докинуть в статусы задачи, когда они будут
 properties:
   id:
     type: string
@@ -25,3 +26,8 @@ properties:
     items:
       type: string
     example: "[Backend, Jira]"
+  statuses:
+    type: array
+    description: Статусы проекта
+    items:
+      $ref: ../status.yaml

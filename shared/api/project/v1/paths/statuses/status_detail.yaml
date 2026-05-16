@@ -1,0 +1,131 @@
+delete:
+  summary: Удалить статус
+  operationId: DeleteStatus
+  tags:
+    - project
+    - statuses
+  parameters:
+    - $ref: ../../components/params/project_id.yaml
+    - $ref: ../../components/params/status_id.yaml
+  responses:
+    '204':
+      description: Статус удален
+    '401':
+      description: Пользователь неаутентифицирован
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/unauthorized_error.yaml
+    '403':
+      description: Недостаточно прав
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/forbidden_error.yaml
+    '404':
+      description: Статус не найден
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/not_found_error.yaml
+    '429':
+      description: Слишком много запросов
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/rate_limit_error.yaml
+    '500':
+      description: Внутренняя ошибка сервиса
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/internal_server_error.yaml
+    '502':
+      description: Ошибка при соединении с сервером
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/bad_gateway_error.yaml
+    '503':
+      description: Сервис временно недоступен
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/service_unavailable_error.yaml
+    default:
+      description: Unexpected error
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/generic_error.yaml
+
+patch:
+  summary: Обновить статус
+  operationId: UpdateStatus
+  tags:
+    - project
+    - statuses
+  parameters:
+    - $ref: ../../components/params/project_id.yaml
+    - $ref: ../../components/params/status_id.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../../components/schemas/statuses/update_status_request.yaml
+  responses:
+    '200':
+      description: Статус успешно обновлен
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/status.yaml
+    '401':
+      description: Пользователь неаутентифицирован
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/unauthorized_error.yaml
+    '403':
+      description: Недостаточно прав
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/forbidden_error.yaml
+    '404':
+      description: Статус не найден
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/not_found_error.yaml
+    '429':
+      description: Слишком много запросов
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/rate_limit_error.yaml
+    '500':
+      description: Внутренняя ошибка сервиса
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/internal_server_error.yaml
+    '502':
+      description: Ошибка при соединении с сервером
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/bad_gateway_error.yaml
+    '503':
+      description: Сервис временно недоступен
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/service_unavailable_error.yaml
+    default:
+      description: Unexpected error
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/generic_error.yaml

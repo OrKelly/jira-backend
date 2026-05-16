@@ -7,3 +7,8 @@ var (
 	ErrProjectAlreadyArchived = errors.New("project already archived")
 	ErrProjectNotArchived     = errors.New("project not archived")
 )
+
+var (
+	ErrStatusAlreadyExists = errors.New("status already exists")
+	ErrStatusNotFound      = errors.New("status not found")
+)

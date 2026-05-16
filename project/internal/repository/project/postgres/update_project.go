@@ -10,6 +10,7 @@ import (
 	"time"
 )
 
+// UpdateProject обновляет информаци о проекте
 func (r *repository) UpdateProject(ctx context.Context, projectID uuid.UUID, req *model.UpdateProjectRequest) (*model.Project, error) {
 	builder := sq.Update("projects").
 		PlaceholderFormat(sq.Dollar).

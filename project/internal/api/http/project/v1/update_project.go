@@ -16,7 +16,7 @@ func (a *api) UpdateProject(
 	params projectV1.UpdateProjectParams,
 ) (projectV1.UpdateProjectRes, error) {
 	updateReq := converter.FromUpdateRequestToModelUpdateRequest(req)
-	updatedProject, err := a.service.UpdateProject(ctx, params.ProjectID, updateReq)
+	updatedProject, err := a.projectService.UpdateProject(ctx, params.ProjectID, updateReq)
 	if err != nil {
 		if errors.Is(err, model.ErrProjectNotFound) {
 			return &projectV1.NotFoundError{

@@ -8,7 +8,7 @@ import (
 
 // ListProjects получить список доступных пользователю проектов
 func (a *api) ListProjects(ctx context.Context, params projectV1.ListProjectsParams) (projectV1.ListProjectsRes, error) {
-	projects, total, err := a.service.ListProjects(ctx, converter.FromListParamsToModelFilters(params))
+	projects, total, err := a.projectService.ListProjects(ctx, converter.FromListParamsToModelFilters(params))
 	if err != nil {
 		return nil, err
 	}

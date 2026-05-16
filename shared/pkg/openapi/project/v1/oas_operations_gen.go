@@ -8,8 +8,12 @@ type OperationName = string
 const (
 	ArchiveProjectOperation   OperationName = "ArchiveProject"
 	CreateProjectOperation    OperationName = "CreateProject"
+	CreateStatusOperation     OperationName = "CreateStatus"
+	DeleteStatusOperation     OperationName = "DeleteStatus"
 	GetProjectOperation       OperationName = "GetProject"
 	ListProjectsOperation     OperationName = "ListProjects"
+	ListStatusesOperation     OperationName = "ListStatuses"
 	UnArchiveProjectOperation OperationName = "UnArchiveProject"
 	UpdateProjectOperation    OperationName = "UpdateProject"
+	UpdateStatusOperation     OperationName = "UpdateStatus"
 )

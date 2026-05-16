@@ -1,0 +1,9 @@
+type: object
+required:
+  - statuses
+properties:
+  statuses:
+    type: array
+    description: Статусы
+    items:
+      $ref: ../status.yaml

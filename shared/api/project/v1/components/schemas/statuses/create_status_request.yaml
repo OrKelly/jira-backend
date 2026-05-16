@@ -1,0 +1,33 @@
+type: object
+required:
+  - name
+  - category
+  - color
+  - position
+  - is_default
+  - is_resolved
+properties:
+  name:
+    type: string
+    description: Наименование статуса (то что отображается в сетке)
+    example: "К разработке"
+  category:
+    type: string
+    description: Наименование категории статуса
+    example: "Тестирование"
+  color:
+    type: string
+    description: Цвет статуса
+    example: "#808080"
+  position:
+    type: integer
+    description: Позиция статуса
+    example: "0"
+  is_default:
+    type: boolean
+    description: Статус по умолчанию (начальный)
+    example: false
+  is_resolved:
+    type: boolean
+    description: Статус является заверщающим (отклонен/одобрен)
+    example: false

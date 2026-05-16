@@ -31,6 +31,24 @@ func (UnimplementedHandler) CreateProject(ctx context.Context, req *CreateProjec
 	return r, ht.ErrNotImplemented
 }
 
+// CreateStatus implements CreateStatus operation.
+//
+// Создать новый статус.
+//
+// POST /api/v1/projects/{project_id}/statuses/
+func (UnimplementedHandler) CreateStatus(ctx context.Context, req *CreateStatusRequest, params CreateStatusParams) (r CreateStatusRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// DeleteStatus implements DeleteStatus operation.
+//
+// Удалить статус.
+//
+// DELETE /api/v1/projects/{project_id}/statuses/{status_id}/
+func (UnimplementedHandler) DeleteStatus(ctx context.Context, params DeleteStatusParams) (r DeleteStatusRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // GetProject implements GetProject operation.
 //
 // Получить информацию о проекте (деталка).
@@ -49,6 +67,15 @@ func (UnimplementedHandler) ListProjects(ctx context.Context, params ListProject
 	return r, ht.ErrNotImplemented
 }
 
+// ListStatuses implements ListStatuses operation.
+//
+// Получить список статусов проекта.
+//
+// GET /api/v1/projects/{project_id}/statuses/
+func (UnimplementedHandler) ListStatuses(ctx context.Context, params ListStatusesParams) (r ListStatusesRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // UnArchiveProject implements UnArchiveProject operation.
 //
 // Вынести проект из архива.
@@ -64,6 +91,15 @@ func (UnimplementedHandler) UnArchiveProject(ctx context.Context, params UnArchi
 //
 // PATCH /api/v1/projects/{project_id}/
 func (UnimplementedHandler) UpdateProject(ctx context.Context, req *UpdateProjectRequest, params UpdateProjectParams) (r UpdateProjectRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// UpdateStatus implements UpdateStatus operation.
+//
+// Обновить статус.
+//
+// PATCH /api/v1/projects/{project_id}/statuses/{status_id}/
+func (UnimplementedHandler) UpdateStatus(ctx context.Context, req *UpdateStatusRequest, params UpdateStatusParams) (r UpdateStatusRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

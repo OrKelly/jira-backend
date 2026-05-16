@@ -11,7 +11,7 @@ import (
 
 // GetProject полуить информацию о проекте
 func (a *api) GetProject(ctx context.Context, params projectV1.GetProjectParams) (projectV1.GetProjectRes, error) {
-	project, err := a.service.GetProject(ctx, params.ProjectID)
+	project, err := a.projectService.GetProject(ctx, params.ProjectID)
 	if err != nil {
 		if errors.Is(err, model.ErrProjectNotFound) {
 			return &projectV1.NotFoundError{

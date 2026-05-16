@@ -40,7 +40,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		s.notFound(w, r)
 		return
 	}
-	args := [1]string{}
+	args := [2]string{}
 
 	// Static code generated router with unwrapped path search.
 	switch {
@@ -129,6 +129,73 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 						return
 					}
 
+				case 's': // Prefix: "statuses/"
+
+					if l := len("statuses/"); len(elem) >= l && elem[0:l] == "statuses/" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						switch r.Method {
+						case "GET":
+							s.handleListStatusesRequest([1]string{
+								args[0],
+							}, elemIsEscaped, w, r)
+						case "POST":
+							s.handleCreateStatusRequest([1]string{
+								args[0],
+							}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, "GET,POST")
+						}
+
+						return
+					}
+					// Param: "status_id"
+					// Match until "/"
+					idx := strings.IndexByte(elem, '/')
+					if idx < 0 {
+						idx = len(elem)
+					}
+					args[1] = elem[:idx]
+					elem = elem[idx:]
+
+					if len(elem) == 0 {
+						break
+					}
+					switch elem[0] {
+					case '/': // Prefix: "/"
+
+						if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
+							elem = elem[l:]
+						} else {
+							break
+						}
+
+						if len(elem) == 0 {
+							// Leaf node.
+							switch r.Method {
+							case "DELETE":
+								s.handleDeleteStatusRequest([2]string{
+									args[0],
+									args[1],
+								}, elemIsEscaped, w, r)
+							case "PATCH":
+								s.handleUpdateStatusRequest([2]string{
+									args[0],
+									args[1],
+								}, elemIsEscaped, w, r)
+							default:
+								s.notAllowed(w, r, "DELETE,PATCH")
+							}
+
+							return
+						}
+
+					}
+
 				case 'u': // Prefix: "unarchive/"
 
 					if l := len("unarchive/"); len(elem) >= l && elem[0:l] == "unarchive/" {
@@ -167,7 +234,7 @@ type Route struct {
 	operationID string
 	pathPattern string
 	count       int
-	args        [1]string
+	args        [2]string
 }
 
 // Name returns ogen operation name.
@@ -331,6 +398,83 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 						default:
 							return
 						}
+					}
+
+				case 's': // Prefix: "statuses/"
+
+					if l := len("statuses/"); len(elem) >= l && elem[0:l] == "statuses/" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						switch method {
+						case "GET":
+							r.name = ListStatusesOperation
+							r.summary = "Получить список статусов проекта"
+							r.operationID = "ListStatuses"
+							r.pathPattern = "/api/v1/projects/{project_id}/statuses/"
+							r.args = args
+							r.count = 1
+							return r, true
+						case "POST":
+							r.name = CreateStatusOperation
+							r.summary = "Создать новый статус"
+							r.operationID = "CreateStatus"
+							r.pathPattern = "/api/v1/projects/{project_id}/statuses/"
+							r.args = args
+							r.count = 1
+							return r, true
+						default:
+							return
+						}
+					}
+					// Param: "status_id"
+					// Match until "/"
+					idx := strings.IndexByte(elem, '/')
+					if idx < 0 {
+						idx = len(elem)
+					}
+					args[1] = elem[:idx]
+					elem = elem[idx:]
+
+					if len(elem) == 0 {
+						break
+					}
+					switch elem[0] {
+					case '/': // Prefix: "/"
+
+						if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
+							elem = elem[l:]
+						} else {
+							break
+						}
+
+						if len(elem) == 0 {
+							// Leaf node.
+							switch method {
+							case "DELETE":
+								r.name = DeleteStatusOperation
+								r.summary = "Удалить статус"
+								r.operationID = "DeleteStatus"
+								r.pathPattern = "/api/v1/projects/{project_id}/statuses/{status_id}/"
+								r.args = args
+								r.count = 2
+								return r, true
+							case "PATCH":
+								r.name = UpdateStatusOperation
+								r.summary = "Обновить статус"
+								r.operationID = "UpdateStatus"
+								r.pathPattern = "/api/v1/projects/{project_id}/statuses/{status_id}/"
+								r.args = args
+								r.count = 2
+								return r, true
+							default:
+								return
+							}
+						}
+
 					}
 
 				case 'u': // Prefix: "unarchive/"

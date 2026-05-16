@@ -7,6 +7,7 @@ import (
 	"github.com/OrKelly/jira-backend/project/internal/model"
 	"github.com/OrKelly/jira-backend/project/internal/repository/converter"
 	repoModel "github.com/OrKelly/jira-backend/project/internal/repository/model"
+	"github.com/go-faster/errors"
 )
 
 func (r *repository) ListProjects(
@@ -31,7 +32,7 @@ func (r *repository) ListProjects(
 	var total int
 	err = r.con.QueryRow(ctx, countQuery, countArgs...).Scan(&total)
 	if err != nil {
-		if err == sql.ErrNoRows {
+		if errors.Is(err, sql.ErrNoRows) {
 			return []*model.Project{}, 0, nil
 		}
 		return nil, 0, err

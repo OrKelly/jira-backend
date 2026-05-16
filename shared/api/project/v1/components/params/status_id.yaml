@@ -1,0 +1,8 @@
+name: status_id
+in: path
+required: true
+description: Идентификатор статуса
+schema:
+  type: string
+  format: uuid
+  example: "4a123d9a-8ce7-4272-b3ad-e589f830a622"

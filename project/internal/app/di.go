@@ -11,8 +11,10 @@ import (
 	"github.com/OrKelly/jira-backend/project/internal/config"
 	"github.com/OrKelly/jira-backend/project/internal/repository"
 	projectRepository "github.com/OrKelly/jira-backend/project/internal/repository/project/postgres"
+	statusRepository "github.com/OrKelly/jira-backend/project/internal/repository/status/postgres"
 	"github.com/OrKelly/jira-backend/project/internal/service"
 	projectService "github.com/OrKelly/jira-backend/project/internal/service/project"
+	statusService "github.com/OrKelly/jira-backend/project/internal/service/status"
 	projectSpec "github.com/OrKelly/jira-backend/shared/pkg/openapi/project/v1"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -21,8 +23,10 @@ type diContainer struct {
 	projectHTTPHandler projectSpec.Handler
 
 	projectService service.ProjectService
+	statusService  service.StatusService
 
 	projectRepository repository.ProjectRepository
+	statusRepository  repository.StatusRepository
 
 	httpServerMetricsMiddleware *httpMiddleware.HTTPMetricsMiddleware
 
@@ -36,7 +40,7 @@ func NewDiContainer() *diContainer {
 func (d *diContainer) ProjectV1HTTPApi(ctx context.Context) projectSpec.Handler {
 	if d.projectHTTPHandler == nil {
 		logger.Info(ctx, "🔧 ProjectV1HTTPAPI: создаем новый API")
-		d.projectHTTPHandler = projectHTTPAPI.NewApi(d.ProjectService(ctx))
+		d.projectHTTPHandler = projectHTTPAPI.NewApi(d.ProjectService(ctx), d.StatusService(ctx))
 		logger.Info(ctx, "✅ ProjectV1HTTPAPI: API создан")
 	}
 	return d.projectHTTPHandler
@@ -49,11 +53,25 @@ func (d *diContainer) ProjectService(ctx context.Context) service.ProjectService
 	return d.projectService
 }
 
+func (d *diContainer) StatusService(ctx context.Context) service.StatusService {
+	if d.statusService == nil {
+		d.statusService = statusService.NewService(d.StatusRepository(ctx))
+	}
+	return d.statusService
+}
+
 func (d *diContainer) ProjectRepository(ctx context.Context) repository.ProjectRepository {
 	if d.projectRepository == nil {
 		d.projectRepository = projectRepository.NewRepository(d.DbPool(ctx))
 	}
 	return d.projectRepository
+}
+
+func (d *diContainer) StatusRepository(ctx context.Context) repository.StatusRepository {
+	if d.statusRepository == nil {
+		d.statusRepository = statusRepository.NewRepository(d.DbPool(ctx))
+	}
+	return d.statusRepository
 }
 
 func (d *diContainer) DbPool(ctx context.Context) *pgxpool.Pool {

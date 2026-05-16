@@ -47,10 +47,14 @@ func (s *BadGatewayError) SetMessage(val string) {
 
 func (*BadGatewayError) archiveProjectRes()   {}
 func (*BadGatewayError) createProjectRes()    {}
+func (*BadGatewayError) createStatusRes()     {}
+func (*BadGatewayError) deleteStatusRes()     {}
 func (*BadGatewayError) getProjectRes()       {}
 func (*BadGatewayError) listProjectsRes()     {}
+func (*BadGatewayError) listStatusesRes()     {}
 func (*BadGatewayError) unArchiveProjectRes() {}
 func (*BadGatewayError) updateProjectRes()    {}
+func (*BadGatewayError) updateStatusRes()     {}
 
 // Ref: #
 type BadRequestError struct {
@@ -114,6 +118,7 @@ func (s *ConflictError) SetMessage(val string) {
 }
 
 func (*ConflictError) archiveProjectRes()   {}
+func (*ConflictError) createStatusRes()     {}
 func (*ConflictError) unArchiveProjectRes() {}
 
 // Ref: #
@@ -175,6 +180,87 @@ func (s *CreateProjectResponse) SetProjectID(val uuid.UUID) {
 func (*CreateProjectResponse) createProjectRes() {}
 
 // Ref: #
+type CreateStatusRequest struct {
+	// Наименование статуса (то что отображается в сетке).
+	Name string `json:"name"`
+	// Наименование категории статуса.
+	Category string `json:"category"`
+	// Цвет статуса.
+	Color string `json:"color"`
+	// Позиция статуса.
+	Position int `json:"position"`
+	// Статус по умолчанию (начальный).
+	IsDefault bool `json:"is_default"`
+	// Статус является заверщающим (отклонен/одобрен).
+	IsResolved bool `json:"is_resolved"`
+}
+
+// GetName returns the value of Name.
+func (s *CreateStatusRequest) GetName() string {
+	return s.Name
+}
+
+// GetCategory returns the value of Category.
+func (s *CreateStatusRequest) GetCategory() string {
+	return s.Category
+}
+
+// GetColor returns the value of Color.
+func (s *CreateStatusRequest) GetColor() string {
+	return s.Color
+}
+
+// GetPosition returns the value of Position.
+func (s *CreateStatusRequest) GetPosition() int {
+	return s.Position
+}
+
+// GetIsDefault returns the value of IsDefault.
+func (s *CreateStatusRequest) GetIsDefault() bool {
+	return s.IsDefault
+}
+
+// GetIsResolved returns the value of IsResolved.
+func (s *CreateStatusRequest) GetIsResolved() bool {
+	return s.IsResolved
+}
+
+// SetName sets the value of Name.
+func (s *CreateStatusRequest) SetName(val string) {
+	s.Name = val
+}
+
+// SetCategory sets the value of Category.
+func (s *CreateStatusRequest) SetCategory(val string) {
+	s.Category = val
+}
+
+// SetColor sets the value of Color.
+func (s *CreateStatusRequest) SetColor(val string) {
+	s.Color = val
+}
+
+// SetPosition sets the value of Position.
+func (s *CreateStatusRequest) SetPosition(val int) {
+	s.Position = val
+}
+
+// SetIsDefault sets the value of IsDefault.
+func (s *CreateStatusRequest) SetIsDefault(val bool) {
+	s.IsDefault = val
+}
+
+// SetIsResolved sets the value of IsResolved.
+func (s *CreateStatusRequest) SetIsResolved(val bool) {
+	s.IsResolved = val
+}
+
+// DeleteStatusNoContent is response for DeleteStatus operation.
+type DeleteStatusNoContent struct{}
+
+func (*DeleteStatusNoContent) deleteStatusRes() {}
+
+// Ref: #
 type ForbiddenError struct {
 	// HTTP-код ошибки.
 	Code int `json:"code"`
@@ -203,7 +289,11 @@ func (s *ForbiddenError) SetMessage(val string) {
 }
 
 func (*ForbiddenError) archiveProjectRes()   {}
+func (*ForbiddenError) createStatusRes()     {}
+func (*ForbiddenError) deleteStatusRes()     {}
+func (*ForbiddenError) listStatusesRes()     {}
 func (*ForbiddenError) unArchiveProjectRes() {}
+func (*ForbiddenError) updateStatusRes()     {}
 
 // Ref: #
 type GenericError struct {
@@ -269,6 +359,8 @@ type GetProjectResponse struct {
 	Description string `json:"description"`
 	// Тэги проекта.
 	Tags []string `json:"tags"`
+	// Статусы проекта.
+	Statuses []Status `json:"statuses"`
 }
 
 // GetID returns the value of ID.
@@ -291,6 +383,11 @@ func (s *GetProjectResponse) GetTags() []string {
 	return s.Tags
 }
 
+// GetStatuses returns the value of Statuses.
+func (s *GetProjectResponse) GetStatuses() []Status {
+	return s.Statuses
+}
+
 // SetID sets the value of ID.
 func (s *GetProjectResponse) SetID(val uuid.UUID) {
 	s.ID = val
@@ -309,6 +406,11 @@ func (s *GetProjectResponse) SetDescription(val string) {
 // SetTags sets the value of Tags.
 func (s *GetProjectResponse) SetTags(val []string) {
 	s.Tags = val
+}
+
+// SetStatuses sets the value of Statuses.
+func (s *GetProjectResponse) SetStatuses(val []Status) {
+	s.Statuses = val
 }
 
 func (*GetProjectResponse) getProjectRes() {}
@@ -343,10 +445,14 @@ func (s *InternalServerError) SetMessage(val string) {
 
 func (*InternalServerError) archiveProjectRes()   {}
 func (*InternalServerError) createProjectRes()    {}
+func (*InternalServerError) createStatusRes()     {}
+func (*InternalServerError) deleteStatusRes()     {}
 func (*InternalServerError) getProjectRes()       {}
 func (*InternalServerError) listProjectsRes()     {}
+func (*InternalServerError) listStatusesRes()     {}
 func (*InternalServerError) unArchiveProjectRes() {}
 func (*InternalServerError) updateProjectRes()    {}
+func (*InternalServerError) updateStatusRes()     {}
 
 // Ref: #
 type ListProjectResponse struct {
@@ -403,6 +509,24 @@ func (s *ListProjectResponse) SetPageSize(val int) {
 func (*ListProjectResponse) listProjectsRes() {}
 
 // Ref: #
+type ListStatusResponse struct {
+	// Статусы.
+	Statuses []Status `json:"statuses"`
+}
+
+// GetStatuses returns the value of Statuses.
+func (s *ListStatusResponse) GetStatuses() []Status {
+	return s.Statuses
+}
+
+// SetStatuses sets the value of Statuses.
+func (s *ListStatusResponse) SetStatuses(val []Status) {
+	s.Statuses = val
+}
+
+func (*ListStatusResponse) listStatusesRes() {}
+
+// Ref: #
 type NotFoundError struct {
 	// HTTP-код ошибки.
 	Code int `json:"code"`
@@ -431,9 +555,11 @@ func (s *NotFoundError) SetMessage(val string) {
 }
 
 func (*NotFoundError) archiveProjectRes()   {}
+func (*NotFoundError) deleteStatusRes()     {}
 func (*NotFoundError) getProjectRes()       {}
 func (*NotFoundError) unArchiveProjectRes() {}
 func (*NotFoundError) updateProjectRes()    {}
+func (*NotFoundError) updateStatusRes()     {}
 
 // NewOptBool returns new OptBool with value set to v.
 func NewOptBool(v bool) OptBool {
@@ -730,10 +856,14 @@ func (s *RateLimitError) SetMessage(val string) {
 
 func (*RateLimitError) archiveProjectRes()   {}
 func (*RateLimitError) createProjectRes()    {}
+func (*RateLimitError) createStatusRes()     {}
+func (*RateLimitError) deleteStatusRes()     {}
 func (*RateLimitError) getProjectRes()       {}
 func (*RateLimitError) listProjectsRes()     {}
+func (*RateLimitError) listStatusesRes()     {}
 func (*RateLimitError) unArchiveProjectRes() {}
 func (*RateLimitError) updateProjectRes()    {}
+func (*RateLimitError) updateStatusRes()     {}
 
 // Ref: #
 type ServiceUnavailableError struct {
@@ -765,10 +895,105 @@ func (s *ServiceUnavailableError) SetMessage(val string) {
 
 func (*ServiceUnavailableError) archiveProjectRes()   {}
 func (*ServiceUnavailableError) createProjectRes()    {}
+func (*ServiceUnavailableError) createStatusRes()     {}
+func (*ServiceUnavailableError) deleteStatusRes()     {}
 func (*ServiceUnavailableError) getProjectRes()       {}
 func (*ServiceUnavailableError) listProjectsRes()     {}
+func (*ServiceUnavailableError) listStatusesRes()     {}
 func (*ServiceUnavailableError) unArchiveProjectRes() {}
 func (*ServiceUnavailableError) updateProjectRes()    {}
+func (*ServiceUnavailableError) updateStatusRes()     {}
+
+// Ref: #
+type Status struct {
+	// Идентификатор статуса.
+	ID uuid.UUID `json:"id"`
+	// Наименование статуса.
+	Name string `json:"name"`
+	// Категория статуса.
+	Category string `json:"category"`
+	// HEX цвет статуса (для отображения).
+	Color string `json:"color"`
+	// Позиция для отображения статуса.
+	Position int `json:"position"`
+	// Статус по умолчанию (начальный).
+	IsDefault bool `json:"is_default"`
+	// Статус является заверщающим (отклонен/одобрен).
+	IsResolved bool `json:"is_resolved"`
+}
+
+// GetID returns the value of ID.
+func (s *Status) GetID() uuid.UUID {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *Status) GetName() string {
+	return s.Name
+}
+
+// GetCategory returns the value of Category.
+func (s *Status) GetCategory() string {
+	return s.Category
+}
+
+// GetColor returns the value of Color.
+func (s *Status) GetColor() string {
+	return s.Color
+}
+
+// GetPosition returns the value of Position.
+func (s *Status) GetPosition() int {
+	return s.Position
+}
+
+// GetIsDefault returns the value of IsDefault.
+func (s *Status) GetIsDefault() bool {
+	return s.IsDefault
+}
+
+// GetIsResolved returns the value of IsResolved.
+func (s *Status) GetIsResolved() bool {
+	return s.IsResolved
+}
+
+// SetID sets the value of ID.
+func (s *Status) SetID(val uuid.UUID) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *Status) SetName(val string) {
+	s.Name = val
+}
+
+// SetCategory sets the value of Category.
+func (s *Status) SetCategory(val string) {
+	s.Category = val
+}
+
+// SetColor sets the value of Color.
+func (s *Status) SetColor(val string) {
+	s.Color = val
+}
+
+// SetPosition sets the value of Position.
+func (s *Status) SetPosition(val int) {
+	s.Position = val
+}
+
+// SetIsDefault sets the value of IsDefault.
+func (s *Status) SetIsDefault(val bool) {
+	s.IsDefault = val
+}
+
+// SetIsResolved sets the value of IsResolved.
+func (s *Status) SetIsResolved(val bool) {
+	s.IsResolved = val
+}
+
+func (*Status) createStatusRes() {}
+func (*Status) updateStatusRes() {}
 
 type UnArchiveProjectOK struct{}
 
@@ -804,10 +1029,14 @@ func (s *UnauthorizedError) SetMessage(val string) {
 
 func (*UnauthorizedError) archiveProjectRes()   {}
 func (*UnauthorizedError) createProjectRes()    {}
+func (*UnauthorizedError) createStatusRes()     {}
+func (*UnauthorizedError) deleteStatusRes()     {}
 func (*UnauthorizedError) getProjectRes()       {}
 func (*UnauthorizedError) listProjectsRes()     {}
+func (*UnauthorizedError) listStatusesRes()     {}
 func (*UnauthorizedError) unArchiveProjectRes() {}
 func (*UnauthorizedError) updateProjectRes()    {}
+func (*UnauthorizedError) updateStatusRes()     {}
 
 // Ref: #
 type UpdateProjectRequest struct {
@@ -902,3 +1131,79 @@ func (s *UpdateProjectResponse) SetTags(val []string) {
 }
 
 func (*UpdateProjectResponse) updateProjectRes() {}
+
+// Ref: #
+type UpdateStatusRequest struct {
+	// Наименование статуса (то что отображается в сетке).
+	Name OptString `json:"name"`
+	// Наименование категории статуса.
+	Category OptString `json:"category"`
+	// Цвет статуса.
+	Color OptString `json:"color"`
+	// Позиция статуса.
+	Position OptInt `json:"position"`
+	// Статус по умолчанию (начальный).
+	IsDefault OptBool `json:"is_default"`
+	// Статус является заверщающим (отклонен/одобрен).
+	IsResolved OptBool `json:"is_resolved"`
+}
+
+// GetName returns the value of Name.
+func (s *UpdateStatusRequest) GetName() OptString {
+	return s.Name
+}
+
+// GetCategory returns the value of Category.
+func (s *UpdateStatusRequest) GetCategory() OptString {
+	return s.Category
+}
+
+// GetColor returns the value of Color.
+func (s *UpdateStatusRequest) GetColor() OptString {
+	return s.Color
+}
+
+// GetPosition returns the value of Position.
+func (s *UpdateStatusRequest) GetPosition() OptInt {
+	return s.Position
+}
+
+// GetIsDefault returns the value of IsDefault.
+func (s *UpdateStatusRequest) GetIsDefault() OptBool {
+	return s.IsDefault
+}
+
+// GetIsResolved returns the value of IsResolved.
+func (s *UpdateStatusRequest) GetIsResolved() OptBool {
+	return s.IsResolved
+}
+
+// SetName sets the value of Name.
+func (s *UpdateStatusRequest) SetName(val OptString) {
+	s.Name = val
+}
+
+// SetCategory sets the value of Category.
+func (s *UpdateStatusRequest) SetCategory(val OptString) {
+	s.Category = val
+}
+
+// SetColor sets the value of Color.
+func (s *UpdateStatusRequest) SetColor(val OptString) {
+	s.Color = val
+}
+
+// SetPosition sets the value of Position.
+func (s *UpdateStatusRequest) SetPosition(val OptInt) {
+	s.Position = val
+}
+
+// SetIsDefault sets the value of IsDefault.
+func (s *UpdateStatusRequest) SetIsDefault(val OptBool) {
+	s.IsDefault = val
+}
+
+// SetIsResolved sets the value of IsResolved.
+func (s *UpdateStatusRequest) SetIsResolved(val OptBool) {
+	s.IsResolved = val
+}

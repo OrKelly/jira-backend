@@ -13,7 +13,7 @@ func (a *api) ArchiveProject(
 	ctx context.Context,
 	params projectV1.ArchiveProjectParams,
 ) (projectV1.ArchiveProjectRes, error) {
-	err := a.service.ArchiveProject(ctx, params.ProjectID)
+	err := a.projectService.ArchiveProject(ctx, params.ProjectID)
 	if err != nil {
 		if errors.Is(err, model.ErrProjectNotFound) {
 			return &projectV1.NotFoundError{

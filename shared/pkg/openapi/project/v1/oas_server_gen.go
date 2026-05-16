@@ -20,6 +20,18 @@ type Handler interface {
 	//
 	// POST /api/v1/projects/
 	CreateProject(ctx context.Context, req *CreateProjectRequest) (CreateProjectRes, error)
+	// CreateStatus implements CreateStatus operation.
+	//
+	// Создать новый статус.
+	//
+	// POST /api/v1/projects/{project_id}/statuses/
+	CreateStatus(ctx context.Context, req *CreateStatusRequest, params CreateStatusParams) (CreateStatusRes, error)
+	// DeleteStatus implements DeleteStatus operation.
+	//
+	// Удалить статус.
+	//
+	// DELETE /api/v1/projects/{project_id}/statuses/{status_id}/
+	DeleteStatus(ctx context.Context, params DeleteStatusParams) (DeleteStatusRes, error)
 	// GetProject implements GetProject operation.
 	//
 	// Получить информацию о проекте (деталка).
@@ -32,6 +44,12 @@ type Handler interface {
 	//
 	// GET /api/v1/projects/
 	ListProjects(ctx context.Context, params ListProjectsParams) (ListProjectsRes, error)
+	// ListStatuses implements ListStatuses operation.
+	//
+	// Получить список статусов проекта.
+	//
+	// GET /api/v1/projects/{project_id}/statuses/
+	ListStatuses(ctx context.Context, params ListStatusesParams) (ListStatusesRes, error)
 	// UnArchiveProject implements UnArchiveProject operation.
 	//
 	// Вынести проект из архива.
@@ -44,6 +62,12 @@ type Handler interface {
 	//
 	// PATCH /api/v1/projects/{project_id}/
 	UpdateProject(ctx context.Context, req *UpdateProjectRequest, params UpdateProjectParams) (UpdateProjectRes, error)
+	// UpdateStatus implements UpdateStatus operation.
+	//
+	// Обновить статус.
+	//
+	// PATCH /api/v1/projects/{project_id}/statuses/{status_id}/
+	UpdateStatus(ctx context.Context, req *UpdateStatusRequest, params UpdateStatusParams) (UpdateStatusRes, error)
 	// NewError creates *GenericErrorStatusCode from error returned by handler.
 	//
 	// Used for common default response.

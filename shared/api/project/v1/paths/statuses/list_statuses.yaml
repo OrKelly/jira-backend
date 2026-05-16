@@ -1,0 +1,127 @@
+get:
+  summary: Получить список статусов проекта
+  operationId: ListStatuses
+  tags:
+    - project
+    - statuses
+  parameters:
+    - $ref: ../../components/params/project_id.yaml
+  responses:
+    '200':
+      description: Успешный ответ
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/statuses/list_status_response.yaml
+    '401':
+      description: Пользователь неаутентифицирован
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/unauthorized_error.yaml
+    '403':
+      description: Недостаточно прав
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/forbidden_error.yaml
+    '429':
+      description: Слишком много запросов
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/rate_limit_error.yaml
+    '500':
+      description: Внутренняя ошибка сервиса
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/internal_server_error.yaml
+    '502':
+      description: Ошибка при соединении с сервером
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/bad_gateway_error.yaml
+    '503':
+      description: Сервис временно недоступен
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/service_unavailable_error.yaml
+    default:
+      description: Unexpected error
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/generic_error.yaml
+
+post:
+  summary: Создать новый статус
+  operationId: CreateStatus
+  tags:
+    - project
+    - statuses
+  parameters:
+    - $ref: ../../components/params/project_id.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../../components/schemas/statuses/create_status_request.yaml
+  responses:
+    '201':
+      description: Статус успешно создан
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/schemas/statuses/create_status_response.yaml
+    '401':
+      description: Пользователь неаутентифицирован
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/unauthorized_error.yaml
+    '403':
+      description: Недостаточно прав
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/forbidden_error.yaml
+    '409':
+      description: Статус уже существует
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/conflict_error.yaml
+    '429':
+      description: Слишком много запросов
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/rate_limit_error.yaml
+    '500':
+      description: Внутренняя ошибка сервиса
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/internal_server_error.yaml
+    '502':
+      description: Ошибка при соединении с сервером
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/bad_gateway_error.yaml
+    '503':
+      description: Сервис временно недоступен
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/service_unavailable_error.yaml
+    default:
+      description: Unexpected error
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/errors/generic_error.yaml

@@ -13,3 +13,12 @@ type ProjectRepository interface {
 	GetProject(ctx context.Context, projectID uuid.UUID) (*model.Project, error)
 	UpdateProject(ctx context.Context, projectID uuid.UUID, project *model.UpdateProjectRequest) (*model.Project, error)
 }
+
+// StatusRepository интерфейс репозитория для работы с проектами
+type StatusRepository interface {
+	CreateStatus(ctx context.Context, status *model.Status) (*model.Status, error)
+	ListStatuses(ctx context.Context, projectID uuid.UUID) ([]*model.Status, error)
+	UpdateStatus(ctx context.Context, statusID uuid.UUID, req *model.UpdateStatusRequest) (*model.Status, error)
+	GetStatusByUUID(ctx context.Context, statusID uuid.UUID) (*model.Status, error)
+	DeleteStatus(ctx context.Context, statusID uuid.UUID) error
+}
